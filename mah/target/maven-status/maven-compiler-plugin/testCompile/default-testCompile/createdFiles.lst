@@ -1,0 +1,9 @@
+senai\mah\service\AuthServiceTest.class
+senai\mah\config\SecurityConfigTest.class
+senai\mah\security\JwtAuthFilterTest.class
+senai\mah\service\AgendaServiceTest.class
+senai\mah\controller\ProdutoControllerTest.class
+senai\mah\SecurityIntegrationTest.class
+senai\mah\service\ProdutoServiceTest.class
+senai\mah\controller\AuthControllerTest.class
+senai\mah\controller\AgendaControllerTest.class
