@@ -45,6 +45,5 @@ databases:
     user: mah_api
     plan: free
     region: virginia
-    diskSizeGB: 1
     postgresMajorVersion: "18"
     ipAllowList: []
