@@ -20,7 +20,7 @@ public class Produto {
 	private String prazo;
 	@Column(nullable = false, precision = 10, scale = 2)
 	private BigDecimal preco;
-	@Column(nullable = false, columnDefinition = "LONGTEXT")
+	@Column(nullable = false, columnDefinition = "TEXT")
 	private String imagem;
 	@Column(nullable = false, length = 160)
 	private String alt;

@@ -1,30 +1,29 @@
 # Mah de Papel — backend
 
-Backend Spring Boot 4.2, Java 25, Spring Data JPA e MySQL. A API preserva os campos e os rótulos de status usados pelo Angular, que consome os endpoints públicos e administrativos descritos abaixo.
+Backend Spring Boot 4.2, Java 25, Spring Data JPA e PostgreSQL. A API preserva os campos e os rótulos de status usados pelo Angular, que consome os endpoints públicos e administrativos descritos abaixo.
 
 ## Requisitos
 
 - JDK 25 ou mais recente
-- MySQL 8
+- PostgreSQL 16 ou mais recente
 - Maven Wrapper (`mvnw.cmd` no Windows ou `./mvnw` no Linux/macOS)
 
 ## Criar o banco local
 
-Execute no MySQL:
+Execute no PostgreSQL:
 
 ```sql
-CREATE DATABASE mah_de_papel CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
-CREATE USER 'mah_dev'@'localhost' IDENTIFIED BY 'mah_dev';
-GRANT ALL PRIVILEGES ON mah_de_papel.* TO 'mah_dev'@'localhost';
+CREATE USER mah_dev WITH PASSWORD 'mah_dev';
+CREATE DATABASE mah_de_papel OWNER mah_dev;
 ```
 
-Essas credenciais são somente um exemplo para um MySQL local de desenvolvimento. Use outro usuário e senha em ambientes compartilhados.
+Essas credenciais são somente um exemplo para um PostgreSQL local de desenvolvimento. Use outro usuário e senha em ambientes compartilhados.
 
-O profile `dev` é o padrão. Pode-se substituir host, porta, banco, usuário e senha por variáveis de ambiente:
+O profile `dev` é o padrão e aplica as migrations Flyway antes de validar o schema. Pode-se substituir host, porta, banco, usuário e senha por variáveis de ambiente:
 
 ```powershell
 $env:DB_HOST = 'localhost'
-$env:DB_PORT = '3306'
+$env:DB_PORT = '5432'
 $env:DB_NAME = 'mah_de_papel'
 $env:DB_USERNAME = 'mah_dev'
 $env:DB_PASSWORD = 'mah_dev'
@@ -61,7 +60,7 @@ OpenAPI JSON: `http://localhost:8080/v3/api-docs`
 
 ## Perfil de produção
 
-Ative `prod` e forneça todos os valores por ambiente ou por um gerenciador de segredos. Não há credenciais de produção no repositório.
+Ative `prod` e forneça todos os valores por ambiente ou por um gerenciador de segredos. Não há credenciais de produção no repositório. O profile usa PostgreSQL com SSL obrigatório, aplica migrations Flyway e valida o schema com Hibernate.
 
 ```text
 SPRING_PROFILES_ACTIVE=prod
@@ -77,7 +76,13 @@ ADMIN_PASSWORD=<senha inicial com 12 a 72 bytes>
 FRONTEND_ORIGIN=<origem do frontend>
 ```
 
-Produção usa `spring.jpa.hibernate.ddl-auto=validate`: as tabelas precisam existir antes da inicialização. O projeto não tinha Flyway nem migrations quando esta implementação foi criada. O profile `dev` atualiza o schema; para produção, aplique previamente e revise as alterações de schema na esteira de banco antes de publicar a versão, mantendo a validação do Hibernate ativa.
+Produção mantém `spring.jpa.hibernate.ddl-auto=validate`; as migrations versionadas em `src/main/resources/db/migration` criam e atualizam as tabelas antes da validação do Hibernate.
+
+## Deploy no Render
+
+O arquivo `render.yaml` configura um serviço Docker com Java 25 e um PostgreSQL gerenciado na região da Virgínia. No dashboard do Render, crie um Blueprint apontando para este repositório e confirme os recursos gratuitos. O Blueprint solicita `ADMIN_USERNAME`, `ADMIN_PASSWORD` e `FRONTEND_ORIGIN`; escolha uma senha administrativa de 12 a 72 bytes. O segredo JWT é gerado automaticamente, e as credenciais do banco são vinculadas pelo Render.
+
+Depois que o frontend estiver publicado, configure `FRONTEND_ORIGIN` com sua URL pública no serviço do backend. O plano gratuito do serviço pode suspender a aplicação após inatividade; o PostgreSQL gratuito expira 30 dias após a criação. Faça export dos dados antes da expiração ou migre o banco para um plano persistente. O plano gratuito é para testes e não deve ser usado em produção.
 
 O usuário inicial é criado apenas se ainda não existir. Alterar `ADMIN_PASSWORD` depois da primeira inicialização não troca a senha persistida; faça a rotação por um procedimento administrativo controlado.
 
@@ -87,7 +92,7 @@ O usuário inicial é criado apenas se ainda não existir. Alterar `ADMIN_PASSWO
 .\mvnw.cmd test
 ```
 
-Os testes unitários usam Mockito e não acessam MySQL. O teste de contexto/segurança usa H2 em memória no profile `test`; não é necessário um servidor MySQL para testar.
+Os testes unitários usam Mockito e não acessam PostgreSQL. O teste de contexto/segurança usa H2 em memória no profile `test`; não é necessário um servidor PostgreSQL para testar.
 
 ## Autenticação e autorização
 

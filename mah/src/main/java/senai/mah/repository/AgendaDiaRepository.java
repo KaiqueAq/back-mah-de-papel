@@ -13,7 +13,7 @@ import java.util.Optional;
 
 public interface AgendaDiaRepository extends JpaRepository<AgendaDia, LocalDate> {
 	@Modifying
-	@Query(value = "INSERT INTO agenda_dias (data_agenda, bloqueada) VALUES (:data, FALSE) ON DUPLICATE KEY UPDATE data_agenda = VALUES(data_agenda)", nativeQuery = true)
+	@Query(value = "INSERT INTO agenda_dias (data_agenda, bloqueada) VALUES (:data, FALSE) ON CONFLICT (data_agenda) DO NOTHING", nativeQuery = true)
 	void criarSeAusente(@Param("data") LocalDate data);
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select a from AgendaDia a where a.data = :data")

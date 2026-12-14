@@ -34,7 +34,7 @@ public class Pedido {
 	private String linkReferencia;
 	@Column(name = "nome_arquivo_referencia", length = 255)
 	private String nomeArquivoReferencia;
-	@Column(name = "arquivo_referencia", columnDefinition = "LONGTEXT")
+	@Column(name = "arquivo_referencia", columnDefinition = "TEXT")
 	private String arquivoReferencia;
 	@Column(name = "data_desejada", nullable = false)
 	private LocalDate dataDesejada;
