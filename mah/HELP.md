@@ -80,9 +80,9 @@ Produção mantém `spring.jpa.hibernate.ddl-auto=validate`; as migrations versi
 
 ## Deploy no Render
 
-O arquivo `render.yaml` configura um serviço Docker com Java 25 e um PostgreSQL gerenciado na região da Virgínia. No dashboard do Render, crie um Blueprint apontando para este repositório e confirme os recursos gratuitos. O Blueprint solicita `ADMIN_USERNAME`, `ADMIN_PASSWORD` e `FRONTEND_ORIGIN`; escolha uma senha administrativa de 12 a 72 bytes. O segredo JWT é gerado automaticamente, e as credenciais do banco são vinculadas pelo Render.
+O arquivo `render.yaml` configura um serviço Docker com Java 25 e um PostgreSQL gerenciado na região da Virgínia. No dashboard do Render, crie um Blueprint apontando para este repositório e confirme os recursos gratuitos. O Blueprint gera automaticamente os segredos JWT e a senha inicial do administrador. Consulte e guarde `ADMIN_PASSWORD` nas variáveis de ambiente do serviço para fazer login; o usuário inicial é `admin`.
 
-Depois que o frontend estiver publicado, configure `FRONTEND_ORIGIN` com sua URL pública no serviço do backend. O plano gratuito do serviço pode suspender a aplicação após inatividade; o PostgreSQL gratuito expira 30 dias após a criação. Faça export dos dados antes da expiração ou migre o banco para um plano persistente. O plano gratuito é para testes e não deve ser usado em produção.
+`FRONTEND_ORIGIN` começa como `http://localhost:4200`; depois que o frontend estiver publicado, substitua pelo endereço público dele nas variáveis de ambiente do backend. O plano gratuito do serviço pode suspender a aplicação após inatividade; o PostgreSQL gratuito expira 30 dias após a criação. Faça export dos dados antes da expiração ou migre o banco para um plano persistente. O plano gratuito é para testes e não deve ser usado em produção.
 
 O usuário inicial é criado apenas se ainda não existir. Alterar `ADMIN_PASSWORD` depois da primeira inicialização não troca a senha persistida; faça a rotação por um procedimento administrativo controlado.
 
