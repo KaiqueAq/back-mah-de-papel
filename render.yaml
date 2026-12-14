@@ -37,7 +37,7 @@ services:
       - key: ADMIN_PASSWORD
         generateValue: true
       - key: FRONTEND_ORIGIN
-        value: http://localhost:4200
+        value: https://front-mah-de-papel.vercel.app
 
 databases:
   - name: mah-postgres

@@ -53,7 +53,7 @@ Inicie primeiro o backend e então, na pasta `front-mah-de-papel/mah-de-papel`, 
 npm start
 ```
 
-O Angular usa `http://localhost:8080/api` por padrão. Para outra URL, defina `window.__MAH_API_BASE__` antes dos scripts Angular serem carregados no `src/index.html`, por exemplo `window.__MAH_API_BASE__ = 'https://api.exemplo.com/api'`. O token JWT é obtido no login e enviado automaticamente nas operações administrativas. O backend libera `http://localhost:4200` por padrão; ajuste `FRONTEND_ORIGIN` se a aplicação estiver em outra origem.
+O Angular usa `http://localhost:8080/api` em desenvolvimento local e `https://mah-api.onrender.com/api` no site publicado. Para outra URL, defina `window.__MAH_API_BASE__` antes dos scripts Angular serem carregados no `src/index.html`, por exemplo `window.__MAH_API_BASE__ = 'https://api.exemplo.com/api'`. O token JWT é obtido no login e enviado automaticamente nas operações administrativas. Em produção, ajuste `FRONTEND_ORIGIN` para a origem pública do frontend.
 
 Swagger UI: `http://localhost:8080/swagger-ui.html`  
 OpenAPI JSON: `http://localhost:8080/v3/api-docs`
@@ -82,7 +82,7 @@ Produção mantém `spring.jpa.hibernate.ddl-auto=validate`; as migrations versi
 
 O arquivo `render.yaml` configura um serviço Docker com Java 25 e um PostgreSQL gerenciado na região da Virgínia. No dashboard do Render, crie um Blueprint apontando para este repositório e confirme os recursos gratuitos. O Blueprint gera automaticamente os segredos JWT e a senha inicial do administrador. Consulte e guarde `ADMIN_PASSWORD` nas variáveis de ambiente do serviço para fazer login; o usuário inicial é `admin`.
 
-`FRONTEND_ORIGIN` começa como `http://localhost:4200`; depois que o frontend estiver publicado, substitua pelo endereço público dele nas variáveis de ambiente do backend. O plano gratuito do serviço pode suspender a aplicação após inatividade; o PostgreSQL gratuito expira 30 dias após a criação. Faça export dos dados antes da expiração ou migre o banco para um plano persistente. O plano gratuito é para testes e não deve ser usado em produção.
+`FRONTEND_ORIGIN` está configurado como `https://front-mah-de-papel.vercel.app`; mantenha esse valor nas variáveis de ambiente do backend para permitir chamadas do site publicado. O plano gratuito do serviço pode suspender a aplicação após inatividade; o PostgreSQL gratuito expira 30 dias após a criação. Faça export dos dados antes da expiração ou migre o banco para um plano persistente. O plano gratuito é para testes e não deve ser usado em produção.
 
 O usuário inicial é criado apenas se ainda não existir. Alterar `ADMIN_PASSWORD` depois da primeira inicialização não troca a senha persistida; faça a rotação por um procedimento administrativo controlado.
 
@@ -177,6 +177,6 @@ As operações de criação e finalização de pedidos bloqueiam a linha da data
 
 ## Configuração adicional
 
-- CORS libera a origem `http://localhost:4200` por padrão; defina `FRONTEND_ORIGIN` para outra origem.
+- CORS usa `FRONTEND_ORIGIN` (Vercel em produção; `http://localhost:4200` no ambiente local).
 - Swagger documenta rotas públicas e marca as operações administrativas com Bearer JWT.
 - Imagens de produto aceitam caminho de asset, URL ou Data URL enviada pelo formulário Angular.
