@@ -1,10 +1,10 @@
 # Mah de Papel — backend
 
-Backend Spring Boot 4.2, Java 21, Spring Data JPA e MySQL. A API preserva os campos e os rótulos de status usados pelo Angular, que consome os endpoints públicos e administrativos descritos abaixo.
+Backend Spring Boot 4.2, Java 25, Spring Data JPA e MySQL. A API preserva os campos e os rótulos de status usados pelo Angular, que consome os endpoints públicos e administrativos descritos abaixo.
 
 ## Requisitos
 
-- JDK 21 ou mais recente
+- JDK 25 ou mais recente
 - MySQL 8
 - Maven Wrapper (`mvnw.cmd` no Windows ou `./mvnw` no Linux/macOS)
 

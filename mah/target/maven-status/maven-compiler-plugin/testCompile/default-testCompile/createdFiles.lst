@@ -1,3 +1,6 @@
+senai\mah\MahApplicationTests.class
+senai\mah\controller\PedidoControllerTest.class
+senai\mah\service\PedidoServiceTest.class
 senai\mah\service\AuthServiceTest.class
 senai\mah\config\SecurityConfigTest.class
 senai\mah\security\JwtAuthFilterTest.class
